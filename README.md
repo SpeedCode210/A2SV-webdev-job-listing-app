@@ -38,14 +38,19 @@ Prerequisites: Node.js (16+), npm or yarn.
 ## Tasks Progress (Following the webdev track roadmap)
 - [x] Task 6
 - [x] Task 7
-- [ ] Task 8
+- [x] Task 8
 - [ ] Task 9
 
 ## Screenshots
 ### Task 6
-![](screenshots/image.png)
+![](screenshots/image-0.png)
 ![](screenshots/image-1.png)
 
 ### Task 7
 ![](screenshots/image-2.png)
 ![](screenshots/image-3.png)
+
+### Task 8
+![](screenshots/image-4.png)
+![](screenshots/image-5.png)
+![](screenshots/image-6.png)

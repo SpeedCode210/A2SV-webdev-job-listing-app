@@ -1,6 +1,11 @@
 import BackBtn from "@/app/_components/BackBtn";
+import { getServerSession } from "next-auth";
+import { redirect } from "next/navigation";
 
-export default function Loading() {
+export default async function Loading() {
+    const session = await getServerSession();
+    if (!session) redirect('/sign-in');
+
     return (
         <div className='mx-10 xl:w-295 xl:ml-auto xl:mr-auto mb-20'>
             <BackBtn></BackBtn>

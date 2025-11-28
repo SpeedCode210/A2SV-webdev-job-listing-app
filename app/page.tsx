@@ -1,8 +1,15 @@
+import { getServerSession } from 'next-auth';
 import { Card } from './_components/Card';
 import { JobOffer } from './_lib/JobOffer';
+import { redirect } from 'next/navigation';
+import NavBar from './_components/NavBar';
 
 
 export default async function Home() {
+
+  const session = await getServerSession();
+  if(!session) redirect('/sign-in');
+
   const req = await fetch('https://akil-backend.onrender.com/opportunities/search', { cache: 'force-cache', next: { revalidate: 3600 } })
 
   if (req.status != 200) {
@@ -12,7 +19,9 @@ export default async function Home() {
   const offers: JobOffer[] = (await req.json()).data;
 
   return (
-    <div className='mx-10 xl:w-295 xl:ml-auto xl:mr-auto'>
+    <>
+    <NavBar/>
+        <div className='mx-10 xl:w-295 xl:ml-auto xl:mr-auto'>
       <div className='flex justify-between m-5 mt-10 items-center'>
         <div>
           <h1 className='mt-5 text-3xl font-black text-slate-900 mb-2'>Opportunities</h1>
@@ -34,5 +43,6 @@ export default async function Home() {
         })}
       </div>
     </div>
+</>
   );
 }
