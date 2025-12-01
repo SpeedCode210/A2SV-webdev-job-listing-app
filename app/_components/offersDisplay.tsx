@@ -28,7 +28,7 @@ export default function OffersDisplay({ offers, initialBookmarks }: { offers: Jo
 
     };
 
-    const [filter, setFilter] = useState<'all' | 'bookmarks'>('all');
+    const [filter, setFilter] = useState<string>('all');
 
     return (
         <div className='mx-10 xl:w-295 xl:ml-auto xl:mr-auto'>

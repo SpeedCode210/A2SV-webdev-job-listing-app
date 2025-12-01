@@ -1,20 +1,9 @@
 import CredentialsProvider from "next-auth/providers/credentials"
 import { AuthOptions } from "next-auth"
-
-type UserData = {
-    id: string;
-    accessToken: string;
-    refreshToken: string;
-    name: string;
-    email: string;
-    profilePicUrl: string;
-    role: 'user' | 'admin';
-    profileComplete: false;
-    profileStatus: 'incomplete' | 'complete';
-};
+import { signInApi } from "./loginApi"
 
 
-export const authOptions : AuthOptions = {
+export const authOptions: AuthOptions = {
     pages: {
         signIn: '/sign-in',
     },
@@ -26,26 +15,7 @@ export const authOptions : AuthOptions = {
                 password: { label: "Password", type: "password", placeholder: "Enter password" }
             },
             async authorize(credentials) {
-                const res = await fetch("https://akil-backend.onrender.com/login", {
-                    method: 'POST',
-                    body: JSON.stringify(credentials),
-                    headers: { "Content-Type": "application/json" }
-                });
-                const user = await res.json();
-
-                const data: UserData = user.data;
-
-                if (res.ok && user && user.success) {
-                    return {
-                        email: data.email,
-                        id: data.id,
-                        name: data.name,
-                        image: data.profilePicUrl,
-                        accessToken: data.accessToken
-                    };
-                }
-
-                return null;
+                return await signInApi(credentials);
             }
         })
     ],
