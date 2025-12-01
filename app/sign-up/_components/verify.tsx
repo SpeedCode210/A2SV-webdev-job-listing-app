@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { useForm, SubmitHandler } from "react-hook-form";
-import { SignUpCredentials, SignUpToServer, VerifyEmailInServer } from "../_lib/signup-api";
+import { SignUpCredentials, SignUpToServer, VerifyEmailInServer } from "../_lib/signupApi";
 import { signIn } from "next-auth/react";
 
 type Inputs = {

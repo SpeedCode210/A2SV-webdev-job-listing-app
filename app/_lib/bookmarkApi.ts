@@ -1,0 +1,42 @@
+'use server'
+
+import { getServerSession } from "next-auth";
+import { authOptions } from "../api/auth/[...nextauth]/auth";
+
+export async function AddBookmark(id: string) {
+    const session = await getServerSession(authOptions);
+    if (!session) return false;
+
+    const res = await fetch(`https://akil-backend.onrender.com/bookmarks/${id}`, {
+        method: 'POST',
+        headers: {
+            'Authorization': `Bearer ${session.user.accessToken}`
+        }
+    });
+    const jsonRes = await res.json();
+
+    if (res.ok && jsonRes && jsonRes.success) {
+        return true;
+    }
+    return false;
+}
+
+
+export async function RemoveBookmark(id: string) {
+    const session = await getServerSession(authOptions);
+    if (!session) return false;
+
+    const res = await fetch(`https://akil-backend.onrender.com/bookmarks/${id}`, {
+        method: 'DELETE',
+        headers: {
+            'Authorization': `Bearer ${session.user.accessToken}`
+        }
+    });
+    const jsonRes = await res.json();
+
+    if (res.ok && jsonRes && jsonRes.success) {
+        return true;
+    }
+    return false;
+}
+

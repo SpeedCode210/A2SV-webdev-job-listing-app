@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useForm, SubmitHandler } from "react-hook-form";
-import { SignUpCredentials, SignUpToServer } from "./_lib/signup-api";
-import { useContext, useState } from "react";
+import { SignUpCredentials, SignUpToServer } from "./_lib/signupApi";
+import { useState } from "react";
 import VerifyEmail from "./_components/verify";
 
 type Inputs = {

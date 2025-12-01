@@ -3,14 +3,10 @@ import BackBtn from '@/app/_components/BackBtn';
 import NavBar from '@/app/_components/NavBar';
 import { InversedTag, NeutralTag } from '@/app/_components/Tag';
 import { JobOffer } from '@/app/_lib/JobOffer';
-import { getServerSession } from 'next-auth';
-import { notFound, redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 
 
 export default async function Description({ params }: { params: Promise<Props> }) {
-  const session = await getServerSession();
-  if (!session) redirect('/sign-in');
-
   const { id } = await params;
   const req = await fetch(`https://akil-backend.onrender.com/opportunities/${id}`, { cache: 'force-cache', next: { revalidate: 3600 } })
 

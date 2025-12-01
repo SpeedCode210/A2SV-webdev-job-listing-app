@@ -1,4 +1,4 @@
-import { CardPlaceHolder } from './_components/Card';
+import { CardPlaceHolder } from './_components/CardPlaceholder';
 
 
 export default async function LoadingHome() {

@@ -15,7 +15,7 @@ export async function SignUpToServer(credentials : SignUpCredentials) {
         headers: { "Content-Type": "application/json" }
     });
     const jsonRes = await res.json();
-    console.log(jsonRes);
+
     if (res.ok && jsonRes && jsonRes.success) {
         return true;
     }
@@ -30,7 +30,6 @@ export async function VerifyEmailInServer(email: string, otp: string) : Promise<
         headers: { "Content-Type": "application/json" }
     });
     const jsonRes = await res.json();
-    console.log(JSON.stringify({email, otp}));
 
     if (!jsonRes) {
         return 'Network Error';
