@@ -1,13 +1,33 @@
 "use client"
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { JobOffer } from "../_lib/JobOffer"
 import { Card } from "./Card"
-import { AddBookmark, RemoveBookmark } from "../_lib/bookmarkApi";
+import { AddBookmark, GetBookmarks, RemoveBookmark } from "../_lib/bookmarkApi";
+import { useSession } from "next-auth/react";
 
 export default function OffersDisplay({ offers, initialBookmarks }: { offers: JobOffer[], initialBookmarks: boolean[] }) {
     const [bookmarked, setBookmarked] = useState(initialBookmarks);
-    const [loading, setLoading] = useState(Array(offers.length).fill(false));
+    const [loading, setLoading] = useState(Array(offers.length).fill(true));
+    const session = useSession();
+
+    useEffect(() => {
+        if (session.status == "authenticated")
+            (async () => {
+                const bookmarks = await GetBookmarks();
+                const map = new Map();
+                offers.forEach((e, i) => {
+                    map.set(e.id, i);
+                });
+                const finalBookmarks = Array(offers.length).fill(false);
+                bookmarks!.forEach((e) => {
+                    if (map.has(e.eventID))
+                        finalBookmarks[map.get(e.eventID)] = true;
+                });
+                setBookmarked(finalBookmarks);
+                setLoading(Array(offers.length).fill(false))
+            })();
+    }, [session]);
 
     const handleBookmarkToggled = async (id: string, localId: number) => {
 
@@ -49,7 +69,7 @@ export default function OffersDisplay({ offers, initialBookmarks }: { offers: Jo
             </div>
             <div className='mt-2 mb-10'>
                 {offers.map((offer, i) => {
-                        return (filter == 'all' || bookmarked[i]) && <Card key={offer.id} offer={offer} bookmarked={bookmarked[i]} loading={loading[i]} onToggle={() => handleBookmarkToggled(offer.id, i)} />
+                    return (filter == 'all' || bookmarked[i]) && <Card key={offer.id} offer={offer} bookmarked={bookmarked[i]} loading={loading[i]} onToggle={() => handleBookmarkToggled(offer.id, i)} />
                 })}
             </div>
         </div>

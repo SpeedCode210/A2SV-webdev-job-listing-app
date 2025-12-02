@@ -5,7 +5,7 @@
 import { render, screen } from '@testing-library/react'
 import { Card } from './Card';
 import { JobOffer } from '../_lib/JobOffer';
-import { SessionProvider, useSession } from 'next-auth/react';
+import { useSession } from 'next-auth/react';
 jest.mock("next-auth/react");
 
 const offer: JobOffer = {

@@ -17,27 +17,6 @@ export default async function Home() {
 
   const bookmarked: boolean[] = Array(offers.length).fill(false);
 
-  const session = await getServerSession(authOptions);
-  if (session && session.user) {
-    const bookmarksReq = await fetch('https://akil-backend.onrender.com/bookmarks', {
-      headers: new Headers({
-        'Authorization': `Bearer ${session.user.accessToken}`
-      })
-    });
-
-    const bookmarks: { eventID: string }[] = (await bookmarksReq.json()).data;
-
-    const map = new Map();
-    offers.forEach((e, i) => {
-      map.set(e.id, i);
-    });
-
-    bookmarks.forEach((e) => {
-      if (map.has(e.eventID))
-        bookmarked[map.get(e.eventID)] = true;
-    });
-  }
-
   return (
     <>
       <NavBar />

@@ -3,6 +3,20 @@
 import { getServerSession } from "next-auth";
 import { authOptions } from "../api/auth/[...nextauth]/auth";
 
+export async function GetBookmarks() {
+    const session = await getServerSession(authOptions);
+    if (session && session.user) {
+        const bookmarksReq = await fetch('https://akil-backend.onrender.com/bookmarks', {
+            headers: new Headers({
+                'Authorization': `Bearer ${session.user.accessToken}`
+            })
+        });
+
+        const bookmarks: { eventID: string }[] = (await bookmarksReq.json()).data;
+        return bookmarks;
+    }
+}
+
 export async function AddBookmark(id: string, accessToken: string | null = null) {
 
     if (accessToken === null) {
@@ -27,7 +41,7 @@ export async function AddBookmark(id: string, accessToken: string | null = null)
 
 
 export async function RemoveBookmark(id: string, accessToken: string | null = null) {
-    
+
     if (accessToken === null) {
         const session = await getServerSession(authOptions);
         if (!session) return false;

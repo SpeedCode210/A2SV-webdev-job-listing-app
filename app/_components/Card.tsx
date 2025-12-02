@@ -16,7 +16,7 @@ export function Card({ offer, bookmarked, onToggle, loading }: { offer: JobOffer
   const session = useSession();
 
   return (
-    <div className="flex items-start space-x-7 border border-gray-300 m-2 rounded-3xl px-8 py-4">
+    <section className="flex items-start space-x-7 border border-gray-300 m-2 rounded-3xl px-8 py-4">
       <Image unoptimized width={48} height={48} className="h-12 w-12 mt-2 object-contain" alt='LOGO' src={logoUrl == null || logoUrl == "" ? fallBackSrc : logoUrl} onError={(e) => (e.currentTarget.src = fallBackSrc)} />
       <div className="flex-1">
         <div className="flex">
@@ -26,13 +26,13 @@ export function Card({ offer, bookmarked, onToggle, loading }: { offer: JobOffer
           </div>
           <div>
             {
-              loading ?
+              session && session.status == "authenticated" && (loading ?
                 <div className="w-6 h-6 border-3 m-1 mt-1.5 border-indigo-700 border-t-transparent rounded-full animate-spin"></div>
-                : (session && session.status == "authenticated" &&
+                : (
                   <button onClick={onToggle} className="p-1 rounded-lg pt-1.5 border border-gray-200 fill-indigo-600 transition-all duration-300 hover:shadow-md hover:shadow-indigo-300 hover:fill-indigo-800 hover:bg-indigo-50">
                     {bookmarked ? <BookmarkSetIcon />
                       : <BookmarkEmptyIcon />}
-                  </button>)
+                  </button>))
             }
           </div>
         </div>
@@ -47,6 +47,6 @@ export function Card({ offer, bookmarked, onToggle, loading }: { offer: JobOffer
           return <Tag key={`${id}.${tag}`} name={tag} />;
         })}
       </div>
-    </div>
+    </section>
   )
 }
