@@ -5,6 +5,8 @@ Small job-listing web app built with Next.js, React and Tailwind CSS. Data is lo
 ## Features
 - List jobs (title, company, location, tags)
 - Job details page with full description and meta
+- Bookmarking jobs
+- Sign up / sign in, using the Akil API with email and password
 - Client-side navigation with Next.js
 - Tailwind CSS for styling
 - Data retrieved from an API
@@ -14,6 +16,8 @@ Small job-listing web app built with Next.js, React and Tailwind CSS. Data is lo
 - Next.js (React)
 - Tailwind CSS
 - Plain JSON for seed data
+- NextAuth.js for authentication
+- Jest and Cypress for testing
 
 ## Quickstart
 Prerequisites: Node.js (16+), npm or yarn.
@@ -39,7 +43,7 @@ Prerequisites: Node.js (16+), npm or yarn.
 - [x] Task 6
 - [x] Task 7
 - [x] Task 8
-- [ ] Task 9
+- [x] Task 9
 
 ## Screenshots
 ### Task 6
@@ -54,3 +58,7 @@ Prerequisites: Node.js (16+), npm or yarn.
 ![](screenshots/image-4.png)
 ![](screenshots/image-5.png)
 ![](screenshots/image-6.png)
+
+### Task 9
+![](screenshots/image-7.png)
+![](screenshots/image-8.png)
